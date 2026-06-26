@@ -1,6 +1,7 @@
 import express from 'express'
 import cors from 'cors'
 import path from 'path'
+import { fileURLToPath } from 'url'
 import authRoutes from './routes/auth'
 import adminRoutes from './routes/admin'
 import guruRoutes from './routes/guru'
@@ -16,6 +17,9 @@ import helmet from 'helmet'
 import compression from 'compression'
 import rateLimit from 'express-rate-limit'
 import prisma from './lib/prisma'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
 const app = express()
 app.disable('etag')
