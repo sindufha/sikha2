@@ -1,0 +1,182 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AuditLog {
+  id        String    @id @default(cuid())
+  userId    String?
+  aksi      AksiAudit
+  deskripsi String?
+  detail    Json?
+  ip        String?
+  userAgent String?
+  createdAt DateTime  @default(now())
+  user      User?     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([aksi])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model User {
+  id        String     @id @default(cuid())
+  username  String     @unique
+  password  String
+  role      Role
+  nama      String
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  isActive  Boolean    @default(true)
+  lastLogin DateTime?
+  auditLogs AuditLog[]
+  kelas     Kelas[]    @relation("WaliKelas")
+
+  @@index([role])
+  @@map("users")
+}
+
+model TahunAjaran {
+  id             String     @id @default(cuid())
+  tahun          String
+  semester       Semester
+  isActive       Boolean    @default(false)
+  tanggalMulai   DateTime
+  tanggalSelesai DateTime
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  kelas          Kelas[]
+  presensi       Presensi[]
+
+  @@unique([tahun, semester])
+  @@index([isActive])
+  @@map("tahun_ajaran")
+}
+
+model Kelas {
+  id            String       @id @default(cuid())
+  nama          String
+  waliKelasId   String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  tahunAjaranId String?
+  tahunAjaran   TahunAjaran? @relation(fields: [tahunAjaranId], references: [id])
+  waliKelas     User?        @relation("WaliKelas", fields: [waliKelasId], references: [id])
+  siswa         Siswa[]
+
+  @@unique([nama, tahunAjaranId])
+  @@index([waliKelasId])
+  @@index([tahunAjaranId])
+  @@map("kelas")
+}
+
+model Siswa {
+  id           String        @id @default(cuid())
+  nis          String        @unique
+  nama         String
+  kelasId      String
+  qrCode       String        @unique @default(cuid())
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  alamat       String?
+  isActive     Boolean       @default(true)
+  jenisKelamin JenisKelamin?
+  namaAyah     String?
+  namaIbu      String?
+  nisn         String?
+  noTelpOrtu   String?
+  tahunMasuk   Int?
+  tanggalLahir DateTime?     @db.Date
+  tempatLahir  String?
+  presensi     Presensi[]
+  kelas        Kelas         @relation(fields: [kelasId], references: [id])
+
+  @@index([kelasId])
+  @@index([nama])
+  @@index([nisn])
+  @@map("siswa")
+}
+
+model JamPresensi {
+  id             String   @id @default(cuid())
+  jamMasuk       String   @db.VarChar(5)
+  toleransiMenit Int      @default(15)
+  jamPulang      String?  @db.VarChar(5)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("jam_presensi")
+}
+
+model Presensi {
+  id            String         @id @default(cuid())
+  siswaId       String
+  tanggal       DateTime       @db.Date
+  status        StatusPresensi
+  jamDatang     DateTime?
+  keterangan    String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  jamPulang     DateTime?
+  kelasId       String?
+  tahunAjaranId String?
+  siswa         Siswa          @relation(fields: [siswaId], references: [id], onDelete: Cascade)
+  tahunAjaran   TahunAjaran?   @relation(fields: [tahunAjaranId], references: [id])
+
+  @@unique([siswaId, tanggal])
+  @@index([tanggal])
+  @@index([siswaId])
+  @@index([status])
+  @@index([tanggal, status])
+  @@index([kelasId, tanggal])
+  @@index([tahunAjaranId])
+  @@map("presensi")
+}
+
+enum Role {
+  ADMIN
+  GURU
+}
+
+enum StatusPresensi {
+  HADIR
+  IZIN
+  SAKIT
+  ALFA
+  TERLAMBAT
+}
+
+enum JenisKelamin {
+  LAKI_LAKI
+  PEREMPUAN
+}
+
+enum Semester {
+  GANJIL
+  GENAP
+}
+
+enum AksiAudit {
+  LOGIN
+  LOGOUT
+  CREATE_USER
+  UPDATE_USER
+  DELETE_USER
+  CREATE_SISWA
+  UPDATE_SISWA
+  DELETE_SISWA
+  CREATE_KELAS
+  UPDATE_KELAS
+  DELETE_KELAS
+  CREATE_PRESENSI
+  UPDATE_PRESENSI
+  DELETE_PRESENSI
+  UPDATE_JAM_PRESENSI
+  RESET_PASSWORD
+}

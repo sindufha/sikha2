@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sikha User Persona - Wali Kelas</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Inter) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- html2canvas CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+    }
+  </style>
+</head>
+<body class="p-6 md:p-12 flex flex-col items-center justify-center min-h-screen">
+
+  <!-- Container for controls -->
+  <div class="mb-6 w-full max-w-[850px] flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+    <div>
+      <h2 class="text-sm font-bold text-slate-800">Sikha User Persona</h2>
+      <p class="text-xs text-slate-500">Gunakan tombol di sebelah kanan untuk mengunduh persona sebagai gambar PNG.</p>
+    </div>
+    <button
+      id="btn-download"
+      class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow transition duration-200 flex items-center gap-1.5"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+      </svg>
+      Unduh Persona (PNG)
+    </button>
+  </div>
+
+  <!-- The Persona Card - capture area (exactly matching user's layout) -->
+  <div
+    id="persona-card"
+    class="w-full max-w-[850px] bg-white p-10 rounded-2xl shadow-xl border border-slate-100 flex flex-col md:flex-row gap-8 relative select-none"
+    style="min-height: 800px; width: 850px;"
+  >
+
+    <!-- LEFT COLUMN: Profile & Personal Details -->
+    <div class="w-full md:w-[30%] flex flex-col items-start gap-5">
+      <!-- Role Tag -->
+      <span class="inline-block bg-slate-100 text-slate-700 font-semibold px-4 py-1.5 rounded-lg text-sm tracking-wide shadow-sm">
+        Wali Kelas & Guru SD
+      </span>
+
+      <!-- Profile Image Container -->
+      <div class="w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-md border-4 border-white bg-slate-100">
+        <img
+          src="https://images.unsplash.com/photo-1590650516494-0c8e4a4dd67e?w=450&fit=crop&q=80"
+          alt="Ibu Sri Wahyuni"
+          class="w-full h-full object-cover"
+          crossorigin="anonymous"
+        />
+      </div>
+
+      <!-- Info Details -->
+      <div class="text-slate-700 text-sm space-y-1.5 leading-relaxed">
+        <p><strong class="text-slate-900">Nama:</strong> Ibu Sri Wahyuni, S.Pd.</p>
+        <p><strong class="text-slate-900">Umur:</strong> 36 Tahun</p>
+        <p><strong class="text-slate-900">Peran:</strong> Guru Kelas V & Wali Kelas</p>
+        <p><strong class="text-slate-900">Instansi:</strong> SD Khadijah Sukorejo</p>
+        <p><strong class="text-slate-900">Lokasi:</strong> Sukorejo, Jawa Timur</p>
+      </div>
+
+      <!-- Quote -->
+      <p class="text-[#4f46e5] font-extrabold italic text-[17px] leading-relaxed mt-4">
+        "Saya ingin waktu mengajar saya maksimal, tanpa habis terbuang hanya untuk memanggil absen siswa satu per satu di kelas."
+      </p>
+    </div>
+
+    <!-- RIGHT COLUMN: Grid of 6 Pink/Lavender Cards -->
+    <div class="w-full md:w-[70%] grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <!-- CARD 1: Interests -->
+      <div class="bg-[#fce7f3] p-5 rounded-2xl shadow-sm border border-pink-100 flex flex-col justify-start min-h-[220px]">
+        <h3 class="text-[#c084fc] font-black text-center text-sm tracking-wider uppercase mb-3">Interests</h3>
+        <ul class="text-slate-700 text-xs list-disc pl-4 space-y-2 leading-relaxed font-medium">
+          <li>Mengembangkan metode belajar interaktif & menyenangkan bagi siswa.</li>
+          <li>Mempelajari teknologi pendidikan untuk efisiensi administrasi kelas.</li>
+          <li>Suka membagikan catatan kelas yang menarik secara digital ke murid.</li>
+        </ul>
+      </div>
+
+      <!-- CARD 2: Motivations -->
+      <div class="bg-[#fce7f3] p-5 rounded-2xl shadow-sm border border-pink-100 flex flex-col justify-start min-h-[220px]">
+        <h3 class="text-[#c084fc] font-black text-center text-sm tracking-wider uppercase mb-3">Motivations</h3>
+        <ul class="text-slate-700 text-xs list-disc pl-4 space-y-2 leading-relaxed font-medium">
+          <li>Menghemat waktu presensi agar materi ajar bisa tersampaikan penuh.</li>
+          <li>Memiliki rekap data kehadiran yang akurat & otomatis tanpa hitung manual di akhir semester.</li>
+          <li>Membantu sekolah melacak murid yang kerap absen untuk evaluasi cepat.</li>
+        </ul>
+      </div>
+
+      <!-- CARD 3: Goals -->
+      <div class="bg-[#fce7f3] p-5 rounded-2xl shadow-sm border border-pink-100 flex flex-col justify-start min-h-[220px]">
+        <h3 class="text-[#c084fc] font-black text-center text-sm tracking-wider uppercase mb-3">Goals</h3>
+        <ul class="text-slate-700 text-xs list-disc pl-4 space-y-2 leading-relaxed font-medium">
+          <li>Melakukan presensi kelas secara cepat (< 3 menit) menggunakan QR Code scanner harian.</li>
+          <li>Bisa melihat laporan presensi kelas harian, mingguan, & bulanan secara instan.</li>
+          <li>Mengurangi penggunaan kertas pencatatan absen di sekolah (paperless).</li>
+        </ul>
+      </div>
+
+      <!-- CARD 4: Challenges -->
+      <div class="bg-[#fce7f3] p-5 rounded-2xl shadow-sm border border-pink-100 flex flex-col justify-start min-h-[220px]">
+        <h3 class="text-[#c084fc] font-black text-center text-sm tracking-wider uppercase mb-3">Challenges</h3>
+        <ul class="text-slate-700 text-xs list-disc pl-4 space-y-2 leading-relaxed font-medium">
+          <li>Siswa sering kali lupa membawa kartu QR presensi mereka atau merusaknya.</li>
+          <li>Koneksi internet di sekolah terkadang tidak stabil atau lambat.</li>
+          <li>Kurang menyukai alur aplikasi yang berbelit-belit saat sedang buru-buru masuk kelas.</li>
+        </ul>
+      </div>
+
+      <!-- CARD 5: Likes/Dislikes -->
+      <div class="bg-[#fce7f3] p-5 rounded-2xl shadow-sm border border-pink-100 flex flex-col justify-start min-h-[220px]">
+        <h3 class="text-[#c084fc] font-black text-center text-sm tracking-wider uppercase mb-3">Likes/Dislikes</h3>
+        <ul class="text-slate-700 text-xs list-disc pl-4 space-y-2 leading-relaxed font-medium">
+          <li>Suka: Tampilan UI yang bersih, teks berukuran besar, dan menu yang mudah ditemukan.</li>
+          <li>Suka: Keamanan akun tanpa repot terblokir setelah beberapa kali salah input password.</li>
+          <li>Tidak Suka: Halaman loading yang terlalu lama atau lemot saat kamera scanner dinyalakan.</li>
+        </ul>
+      </div>
+
+      <!-- CARD 6: Brands / Tools -->
+      <div class="bg-[#fce7f3] p-5 rounded-2xl shadow-sm border border-pink-100 flex flex-col justify-start min-h-[220px]">
+        <h3 class="text-[#c084fc] font-black text-center text-sm tracking-wider uppercase mb-3">Brands & Tools</h3>
+        <div class="grid grid-cols-3 gap-y-4 gap-x-2 mt-2 items-center justify-items-center">
+          <!-- Brand 1: WhatsApp -->
+          <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md border border-slate-100" title="WhatsApp">
+            <svg class="w-7 h-7 text-green-500" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.864-9.858.002-2.634-1.02-5.11-2.884-6.974C16.59 1.897 14.116.877 11.488.877c-5.43 0-9.852 4.42-9.856 9.859-.001 1.705.452 3.37 1.31 4.868l-.995 3.636 3.738-.98h.372zM17.586 14.42c-.3-.15-1.77-.875-2.046-.975-.276-.1-.477-.15-.677.15-.2.3-.775.975-.95 1.175-.175.2-.35.225-.65.075-.3-.15-1.265-.467-2.41-1.485-.89-.795-1.49-1.777-1.665-2.077-.175-.3-.018-.463.13-.61.135-.13.3-.35.45-.525.15-.175.2-.3.3-.5.1-.2.05-.375-.025-.525-.075-.15-.677-1.632-.927-2.232-.244-.588-.492-.507-.677-.517l-.576-.01c-.2 0-.525.075-.8.375-.275.3-1.05 1.025-1.05 2.5s1.075 2.9 1.225 3.1c.15.2 2.11 3.224 5.115 4.526.715.31 1.273.496 1.71.635.717.227 1.37.195 1.885.118.574-.086 1.77-.724 2.02-1.388.25-.664.25-1.233.175-1.35-.075-.117-.275-.217-.575-.367z"/>
+            </svg>
+          </div>
+          <!-- Brand 2: Canva -->
+          <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md border border-slate-100" title="Canva">
+            <span class="text-xs font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 tracking-tighter">Canva</span>
+          </div>
+          <!-- Brand 3: YouTube -->
+          <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md border border-slate-100" title="YouTube">
+            <svg class="w-7 h-7 text-red-600" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.163a3.003 3.003 0 00-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.507a3.003 3.003 0 00-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 002.11 2.11c1.871.507 9.388.507 9.388.507s7.517 0 9.388-.507a3.003 3.003 0 002.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </div>
+          <!-- Brand 4: Google Classroom -->
+          <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md border border-slate-100" title="Google Classroom">
+            <div class="w-7 h-7 bg-emerald-600 rounded flex flex-col items-center justify-center border-2 border-yellow-500">
+              <div class="w-3.5 h-2.5 border-b border-yellow-400 flex justify-around">
+                <span class="w-1 h-1 bg-yellow-400 rounded-full"></span>
+                <span class="w-1 h-1 bg-yellow-400 rounded-full"></span>
+              </div>
+              <div class="text-[6px] font-bold text-white leading-none">Class</div>
+            </div>
+          </div>
+          <!-- Brand 5: Ruangguru -->
+          <div class="w-12 h-12 bg-[#0284c7] rounded-full flex items-center justify-center shadow-md border border-slate-100" title="Ruangguru">
+            <span class="text-white text-[10px] font-extrabold tracking-tighter">ruang</span>
+          </div>
+          <!-- Brand 6: Sikha -->
+          <div class="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center shadow-md border border-slate-100" title="Sikha">
+            <span class="text-white text-xs font-black tracking-tight">SIKHA</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Small footer handle inside card -->
+    <div class="absolute bottom-3 right-4 text-[9px] text-slate-400">
+      @sikha-attendance-app
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById('btn-download').addEventListener('click', function() {
+      // Ubah text button saat processing
+      const btn = this;
+      const originalText = btn.innerHTML;
+      btn.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        Generating PNG...
+      `;
+      btn.disabled = true;
+
+      // Select element
+      const element = document.getElementById('persona-card');
+
+      // Ambil screenshot dengan html2canvas
+      html2canvas(element, {
+        useCORS: true,
+        scale: 2, // Meningkatkan resolusi/ketajaman gambar hasil ekspor
+        backgroundColor: '#ffffff'
+      }).then(canvas => {
+        // Konversi canvas ke URL data gambar
+        const image = canvas.toDataURL("image/png").replace("image/png", "image/octet-stream");
+
+        // Buat link temporary untuk trigger unduhan
+        const link = document.createElement('a');
+        link.download = 'user-persona-sikha-wali-kelas.png';
+        link.href = image;
+        link.click();
+
+        // Kembalikan status tombol
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }).catch(err => {
+        console.error(err);
+        alert('Gagal mengekspor gambar. Pastikan koneksi internet aktif untuk memuat dependensi.');
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      });
+    });
+  </script>
+</body>
+</html>

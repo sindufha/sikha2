@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sikha - Pain Point & How Might We Board</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Inter & Gochi Hand for organic post-it look if needed, let's stick to Inter for clean Figma look) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- html2canvas CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+    }
+    .dot-grid {
+      background-color: #ffffff;
+      background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+    }
+    /* Sticky Note styles with Miro-like shadows */
+    .sticky-note {
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s ease;
+    }
+    .sticky-note:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+    .sticky-selected {
+      outline: 3px solid #6366f1;
+      transform: scale(1.02);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP BAR -->
+  <header class="bg-white border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold">S</div>
+      <div>
+        <h1 class="text-base font-bold text-slate-900">Sikha Brainstorming Board</h1>
+        <p class="text-xs text-slate-500">Buat, edit, dan unduh Pain Point & How Might We dengan mudah</p>
+      </div>
+    </div>
+
+    <!-- TABS TO SWITCH DATA QUICKLY -->
+    <div class="flex bg-slate-100 p-1 rounded-lg border border-slate-200">
+      <button id="tab-pain-point" class="px-4 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition">
+        Pain Point
+      </button>
+      <button id="tab-hmw" class="px-4 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+        How Might We
+      </button>
+    </div>
+
+    <!-- MAIN ACTIONS -->
+    <div class="flex items-center gap-2">
+      <button id="btn-add-note" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg shadow-sm transition flex items-center gap-1.5">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4">
+          <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+        </svg>
+        Tambah Note
+      </button>
+      <button id="btn-download" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow transition flex items-center gap-1.5">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+        </svg>
+        Unduh Gambar (PNG)
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER (SIDEBAR + CANVAS) -->
+  <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+
+    <!-- LEFT SIDEBAR (EDITOR PANEL) -->
+    <aside class="w-full md:w-80 bg-white border-r border-slate-200 p-5 flex flex-col gap-5 overflow-y-auto shrink-0">
+
+      <!-- General Settings -->
+      <div>
+        <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Pengaturan Board</h2>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Judul Board</label>
+            <input id="board-title-input" type="text" value="Pain Point" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Note Editor -->
+      <div id="editor-section" class="border-t border-slate-100 pt-5 flex-1 flex flex-col gap-4">
+        <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Edit Note Terpilih</h2>
+
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-150 text-center text-xs text-slate-400 py-8" id="no-note-selected">
+          Klik salah satu sticky note di kanvas untuk mulai mengedit detailnya.
+        </div>
+
+        <div class="hidden space-y-4" id="note-selected-fields">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Isi Pesan / Text</label>
+            <textarea id="note-text-input" rows="4" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Nama Pembuat (Author)</label>
+            <input id="note-author-input" type="text" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-2">Warna Sticky Note</label>
+            <div class="grid grid-cols-6 gap-2">
+              <button data-color="yellow" class="w-8 h-8 rounded-lg bg-[#fef08a] border border-yellow-300 transition focus:outline-none focus:ring-2 focus:ring-slate-400" title="Kuning"></button>
+              <button data-color="peach" class="w-8 h-8 rounded-lg bg-[#fecaca] border border-red-300 transition focus:outline-none focus:ring-2 focus:ring-slate-400" title="Peach/Pink"></button>
+              <button data-color="cyan" class="w-8 h-8 rounded-lg bg-[#a5f3fc] border border-cyan-300 transition focus:outline-none focus:ring-2 focus:ring-slate-400" title="Cyan"></button>
+              <button data-color="green" class="w-8 h-8 rounded-lg bg-[#bbf7d0] border border-green-300 transition focus:outline-none focus:ring-2 focus:ring-slate-400" title="Hijau"></button>
+              <button data-color="blue" class="w-8 h-8 rounded-lg bg-[#bfdbfe] border border-blue-300 transition focus:outline-none focus:ring-2 focus:ring-slate-400" title="Biru"></button>
+              <button data-color="gray" class="w-8 h-8 rounded-lg bg-[#e2e8f0] border border-slate-300 transition focus:outline-none focus:ring-2 focus:ring-slate-400" title="Abu-abu"></button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-2">Stiker Vote (Heart)</label>
+            <div class="flex items-center gap-2">
+              <button id="btn-dec-vote" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg border border-slate-200">-</button>
+              <span id="vote-count-display" class="w-8 text-center text-xs font-bold text-slate-700">0</span>
+              <button id="btn-inc-vote" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg border border-slate-200">+</button>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex gap-2">
+            <button id="btn-delete-note" class="flex-1 py-2 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold rounded-lg transition border border-red-200 flex items-center justify-center gap-1">
+              Hapus Note
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT CANVAS AREA (SCROLLABLE CONTAINER) -->
+    <main class="flex-1 bg-slate-100 p-8 overflow-auto flex items-start justify-center">
+
+      <!-- Canvas Wrapper (The actual design capture area) -->
+      <div
+        id="canvas"
+        class="dot-grid w-[1000px] min-h-[680px] p-12 rounded-2xl shadow-lg border border-slate-200 relative select-none"
+      >
+        <!-- Canvas Header Title -->
+        <h2 id="canvas-board-title" class="text-4xl font-extrabold text-slate-900 tracking-tight mb-12">
+          Pain Point
+        </h2>
+
+        <!-- Notes Grid -->
+        <div id="notes-container" class="grid grid-cols-3 gap-8">
+          <!-- Dynamically populated sticky notes will render here -->
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    // COLOR MAP FOR NOTES
+    const colors = {
+      yellow: { bg: '#fef08a', border: '#fde047', text: '#713f12', author: '#a16207' },
+      peach: { bg: '#ffc8b4', border: '#fca5a5', text: '#7f1d1d', author: '#b91c1c' }, // Warm peach/pink
+      cyan: { bg: '#7dd3fc', border: '#38bdf8', text: '#0c4a6e', author: '#0369a1' },
+      green: { bg: '#86efac', border: '#4ade80', text: '#14532d', author: '#15803d' },
+      blue: { bg: '#60a5fa', border: '#3b82f6', text: '#1e3a8a', author: '#1d4ed8' },
+      gray: { bg: '#cbd5e1', border: '#94a3b8', text: '#1e293b', author: '#475569' }
+    };
+
+    // PREPOPULATED DATA FOR SIKHA
+    const initialPainPoints = [
+      {
+        id: 'p1',
+        text: 'Guru membuang waktu 10-15 menit di awal kelas hanya untuk memanggil absen siswa satu per satu.',
+        author: 'dindaputri',
+        color: 'yellow',
+        votes: 0
+      },
+      {
+        id: 'p2',
+        text: 'Rekap absen bulanan menumpuk di kertas fisik, sangat rawan hilang, rusak, atau salah hitung di akhir semester.',
+        author: 'dindaputri',
+        color: 'peach',
+        votes: 0
+      },
+      {
+        id: 'p3',
+        text: 'Kendala waktu bagi guru piket untuk berkeliling mengumpulkan data siswa yang tidak hadir ke kelas-kelas.',
+        author: 'Ananda Wijaya',
+        color: 'cyan',
+        votes: 0
+      },
+      {
+        id: 'p4',
+        text: 'Siswa yang sering terlambat masuk kelas tetapi berbohong mengenai jam kedatangan aslinya.',
+        author: 'dindaputri',
+        color: 'green',
+        votes: 0
+      },
+      {
+        id: 'p5',
+        text: 'Pembayaran manual denda keterlambatan (jika ada kebijakan sekolah) membutuhkan rekap kas yang berantakan.',
+        author: 'Ananda Wijaya',
+        color: 'blue',
+        votes: 0
+      },
+      {
+        id: 'p6',
+        text: 'Antrean yang panjang dan tidak tertib saat siswa berdesakan mengisi lembar daftar hadir manual di meja guru.',
+        author: 'Ananda Wijaya',
+        color: 'gray',
+        votes: 0
+      }
+    ];
+
+    const initialHMWs = [
+      {
+        id: 'h1',
+        text: 'HMW mempercepat proses presensi siswa hingga kurang dari 3 menit menggunakan pemindaian QR Code mandiri?',
+        author: 'dindaputri',
+        color: 'yellow',
+        votes: 0
+      },
+      {
+        id: 'h2',
+        text: 'HMW membuat rekap laporan presensi otomatis yang langsung terhitung secara real-time dan siap diunduh kapan saja?',
+        author: 'dindaputri',
+        color: 'peach',
+        votes: 3
+      },
+      {
+        id: 'h3',
+        text: 'HMW mempermudah monitoring kehadiran siswa dari mana saja tanpa guru perlu berkeliling atau memanggil satu per satu?',
+        author: 'dindaputri',
+        color: 'cyan',
+        votes: 0
+      },
+      {
+        id: 'h4',
+        text: 'HMW mencatat jam kedatangan secara otomatis dan akurat untuk meminimalisir manipulasi waktu keterlambatan?',
+        author: 'dindaputri',
+        color: 'green',
+        votes: 2
+      },
+      {
+        id: 'h5',
+        text: 'HMW mengintegrasikan sistem dengan denda/sanksi poin pelanggaran otomatis jika siswa terlambat presensi?',
+        author: 'dindaputri',
+        color: 'blue',
+        votes: 2
+      },
+      {
+        id: 'h6',
+        text: 'HMW menghilangkan antrean penumpukan presensi di kelas dengan menyebar stiker QR di gerbang atau meja masing-masing?',
+        author: 'dindaputri',
+        color: 'gray',
+        votes: 0
+      }
+    ];
+
+    // STATE
+    let currentMode = 'pain-point'; // 'pain-point' | 'hmw'
+    let notes = [...initialPainPoints];
+    let selectedNoteId = null;
+
+    // DOM ELEMENTS
+    const tabPainPoint = document.getElementById('tab-pain-point');
+    const tabHmw = document.getElementById('tab-hmw');
+    const boardTitleInput = document.getElementById('board-title-input');
+    const canvasBoardTitle = document.getElementById('canvas-board-title');
+    const notesContainer = document.getElementById('notes-container');
+    const btnAddNote = document.getElementById('btn-add-note');
+    const btnDownload = document.getElementById('btn-download');
+
+    // Editor inputs
+    const editorSection = document.getElementById('editor-section');
+    const noNoteSelected = document.getElementById('no-note-selected');
+    const noteSelectedFields = document.getElementById('note-selected-fields');
+    const noteTextInput = document.getElementById('note-text-input');
+    const noteAuthorInput = document.getElementById('note-author-input');
+    const voteCountDisplay = document.getElementById('vote-count-display');
+    const btnDecVote = document.getElementById('btn-dec-vote');
+    const btnIncVote = document.getElementById('btn-inc-vote');
+    const btnDeleteNote = document.getElementById('btn-delete-note');
+
+    // SWITCH BOARD TABS
+    function switchMode(mode) {
+      currentMode = mode;
+      selectedNoteId = null;
+      updateEditorPanel();
+
+      if (mode === 'pain-point') {
+        notes = [...initialPainPoints];
+        tabPainPoint.className = "px-4 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition";
+        tabHmw.className = "px-4 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+        boardTitleInput.value = "Pain Point";
+        canvasBoardTitle.innerText = "Pain Point";
+      } else {
+        notes = [...initialHMWs];
+        tabPainPoint.className = "px-4 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+        tabHmw.className = "px-4 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition";
+        boardTitleInput.value = "How Might We";
+        canvasBoardTitle.innerText = "How Might We";
+      }
+      renderNotes();
+    }
+
+    tabPainPoint.addEventListener('click', () => switchMode('pain-point'));
+    tabHmw.addEventListener('click', () => switchMode('hmw'));
+
+    // UPDATE BOARD TITLE INPUT
+    boardTitleInput.addEventListener('input', (e) => {
+      canvasBoardTitle.innerText = e.target.value;
+    });
+
+    // RENDER NOTES ON CANVAS
+    function renderNotes() {
+      notesContainer.innerHTML = '';
+
+      notes.forEach(note => {
+        const c = colors[note.color] || colors.yellow;
+        const noteEl = document.createElement('div');
+        noteEl.className = `sticky-note aspect-square w-full rounded-sm p-6 relative flex flex-col justify-between cursor-pointer border select-none ${selectedNoteId === note.id ? 'sticky-selected' : ''}`;
+        noteEl.style.backgroundColor = c.bg;
+        noteEl.style.borderColor = c.border;
+
+        // Content
+        const contentEl = document.createElement('p');
+        contentEl.className = 'text-xs md:text-[13px] font-medium leading-relaxed mb-6';
+        contentEl.style.color = c.text;
+        contentEl.innerText = note.text;
+
+        // Footer (Author + Hearts)
+        const footerEl = document.createElement('div');
+        footerEl.className = 'flex justify-between items-end mt-auto';
+
+        // Author
+        const authorEl = document.createElement('span');
+        authorEl.className = 'text-[10px] font-medium opacity-70';
+        authorEl.style.color = c.author;
+        authorEl.innerText = note.author || 'anonim';
+
+        // Vote Badge
+        const votesContainer = document.createElement('div');
+        votesContainer.className = 'flex gap-1 items-center justify-end flex-wrap max-w-[60%]';
+
+        for (let i = 0; i < note.votes; i++) {
+          const heart = document.createElement('div');
+          heart.className = 'w-5 h-5 bg-red-400 rounded-full border border-white flex items-center justify-center text-white shadow-sm';
+          heart.innerHTML = `<svg class="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+          votesContainer.appendChild(heart);
+        }
+
+        footerEl.appendChild(authorEl);
+        footerEl.appendChild(votesContainer);
+
+        noteEl.appendChild(contentEl);
+        noteEl.appendChild(footerEl);
+
+        // Click to select note
+        noteEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectNote(note.id);
+        });
+
+        notesContainer.appendChild(noteEl);
+      });
+    }
+
+    // SELECT A STICKY NOTE
+    function selectNote(id) {
+      selectedNoteId = id;
+      renderNotes();
+      updateEditorPanel();
+    }
+
+    // DESELECT WHEN CLICK CANVAS OUTSIDE NOTES
+    document.getElementById('canvas').addEventListener('click', () => {
+      selectedNoteId = null;
+      renderNotes();
+      updateEditorPanel();
+    });
+
+    // UPDATE EDITOR PANEL WITH SELECTED NOTE DATA
+    function updateEditorPanel() {
+      if (!selectedNoteId) {
+        noNoteSelected.style.display = 'block';
+        noteSelectedFields.style.display = 'none';
+        return;
+      }
+
+      const note = notes.find(n => n.id === selectedNoteId);
+      if (!note) return;
+
+      noNoteSelected.style.display = 'none';
+      noteSelectedFields.style.display = 'block';
+
+      noteTextInput.value = note.text;
+      noteAuthorInput.value = note.author;
+      voteCountDisplay.innerText = note.votes;
+
+      // Color picker highlights
+      document.querySelectorAll('[data-color]').forEach(btn => {
+        if (btn.getAttribute('data-color') === note.color) {
+          btn.style.outline = '3px solid #6366f1';
+        } else {
+          btn.style.outline = 'none';
+        }
+      });
+    }
+
+    // UPDATE TEXT IN SELECTED NOTE
+    noteTextInput.addEventListener('input', (e) => {
+      if (!selectedNoteId) return;
+      const note = notes.find(n => n.id === selectedNoteId);
+      if (note) {
+        note.text = e.target.value;
+        renderNotes();
+      }
+    });
+
+    // UPDATE AUTHOR IN SELECTED NOTE
+    noteAuthorInput.addEventListener('input', (e) => {
+      if (!selectedNoteId) return;
+      const note = notes.find(n => n.id === selectedNoteId);
+      if (note) {
+        note.author = e.target.value;
+        renderNotes();
+      }
+    });
+
+    // UPDATE COLOR
+    document.querySelectorAll('[data-color]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!selectedNoteId) return;
+        const color = btn.getAttribute('data-color');
+        const note = notes.find(n => n.id === selectedNoteId);
+        if (note) {
+          note.color = color;
+          renderNotes();
+          updateEditorPanel();
+        }
+      });
+    });
+
+    // INCREASE/DECREASE VOTE
+    btnIncVote.addEventListener('click', () => {
+      if (!selectedNoteId) return;
+      const note = notes.find(n => n.id === selectedNoteId);
+      if (note) {
+        note.votes = Math.min(5, note.votes + 1); // limit max 5 hearts for layout
+        voteCountDisplay.innerText = note.votes;
+        renderNotes();
+      }
+    });
+
+    btnDecVote.addEventListener('click', () => {
+      if (!selectedNoteId) return;
+      const note = notes.find(n => n.id === selectedNoteId);
+      if (note) {
+        note.votes = Math.max(0, note.votes - 1);
+        voteCountDisplay.innerText = note.votes;
+        renderNotes();
+      }
+    });
+
+    // ADD NEW NOTE
+    btnAddNote.addEventListener('click', () => {
+      const newId = 'n-' + Date.now();
+      const newNote = {
+        id: newId,
+        text: 'Double click atau edit note ini di sidebar untuk mengubah tulisan.',
+        author: 'anonim',
+        color: 'yellow',
+        votes: 0
+      };
+
+      notes.push(newNote);
+      renderNotes();
+      selectNote(newId);
+    });
+
+    // DELETE NOTE
+    btnDeleteNote.addEventListener('click', () => {
+      if (!selectedNoteId) return;
+      notes = notes.filter(n => n.id !== selectedNoteId);
+      selectedNoteId = null;
+      renderNotes();
+      updateEditorPanel();
+    });
+
+    // DOWNLOAD IMAGE (PNG) USING HTML2CANVAS
+    btnDownload.addEventListener('click', function() {
+      const btn = this;
+      const originalText = btn.innerHTML;
+      btn.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        Generating PNG...
+      `;
+      btn.disabled = true;
+
+      // Deselect note first to clean download image
+      const tempId = selectedNoteId;
+      selectedNoteId = null;
+      renderNotes();
+      updateEditorPanel();
+
+      const element = document.getElementById('canvas');
+
+      // Ambil screenshot dengan html2canvas
+      html2canvas(element, {
+        scale: 2, // Meningkatkan resolusi/ketajaman gambar hasil ekspor
+        backgroundColor: '#ffffff'
+      }).then(canvas => {
+        const image = canvas.toDataURL("image/png").replace("image/png", "image/octet-stream");
+
+        // Buat link temporary untuk trigger unduhan
+        const link = document.createElement('a');
+        const filename = currentMode === 'pain-point' ? 'sikha-pain-point.png' : 'sikha-how-might-we.png';
+        link.download = filename;
+        link.href = image;
+        link.click();
+
+        // Kembalikan status tombol & restore selection
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+
+        if (tempId) {
+          selectNote(tempId);
+        }
+      }).catch(err => {
+        console.error(err);
+        alert('Gagal mengekspor gambar.');
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+
+        if (tempId) {
+          selectNote(tempId);
+        }
+      });
+    });
+
+    // INIT
+    renderNotes();
+  </script>
+</body>
+</html>

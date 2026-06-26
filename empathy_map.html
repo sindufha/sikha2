@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sikha - Empathy Map Board</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (Friendly Rounded) & Patrick Hand (Handwritten) -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Patrick+Hand&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- html2canvas CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+    }
+    .font-header {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .font-note {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 18px;
+    }
+    .canvas-container {
+      background-color: #ffffff;
+    }
+    /* Tape styles */
+    .tape-left {
+      width: 45px;
+      height: 16px;
+      transform: rotate(-35deg);
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      z-index: 10;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .tape-right {
+      width: 45px;
+      height: 16px;
+      transform: rotate(35deg);
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      z-index: 10;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    /* Miro/Figma style custom selection outline */
+    .selected-note {
+      outline: 3px solid #6366f1;
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP BAR -->
+  <header class="bg-white border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-sm">S</div>
+      <div>
+        <h1 class="text-base font-bold text-slate-900">Sikha Empathy Map Builder</h1>
+        <p class="text-xs text-slate-500">Buat Empathy Map dengan gaya sticky notes berplester (Customizable)</p>
+      </div>
+    </div>
+
+    <!-- MAIN ACTIONS -->
+    <div class="flex items-center gap-2">
+      <button id="btn-add-note" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg shadow-sm transition flex items-center gap-1.5">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4">
+          <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+        </svg>
+        Tambah Note
+      </button>
+      <button id="btn-download" class="px-4 py-2 bg-[#0097b2] hover:bg-[#007b91] text-white text-xs font-semibold rounded-lg shadow transition flex items-center gap-1.5">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+        </svg>
+        Unduh Gambar (PNG)
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTENT (SIDEBAR + CANVAS) -->
+  <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+
+    <!-- SIDEBAR EDIT PANEL -->
+    <aside class="w-full lg:w-80 bg-white border-r border-slate-200 p-5 flex flex-col gap-4 overflow-y-auto shrink-0">
+      <h2 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Panel Editor</h2>
+
+      <div id="no-selection" class="bg-slate-50 p-4 rounded-xl text-center text-xs text-slate-400 py-10 border border-dashed border-slate-200">
+        Klik salah satu note tempel di kanvas untuk mulai mengedit detailnya.
+      </div>
+
+      <div id="selection-fields" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Isi Tulisan Note</label>
+          <textarea id="edit-text" rows="4" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Kategori / Kuadran</label>
+          <select id="edit-category" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+            <option value="think">Pikiran (Think)</option>
+            <option value="do">Melakukan (Do)</option>
+            <option value="feel">Perasaan (Feel)</option>
+            <option value="say">Kata-kata (Say)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-2">Tipe / Warna Note</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="color-light" data-color="light" class="py-2 border border-slate-200 bg-[#bbf3f9] text-[#005060] font-semibold text-xs rounded-lg transition">Biru Muda</button>
+            <button id="color-dark" data-color="dark" class="py-2 border border-slate-200 bg-[#008299] text-white font-semibold text-xs rounded-lg transition">Biru Tua</button>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 flex gap-2">
+          <button id="btn-delete" class="flex-1 py-2 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold rounded-lg transition border border-red-200 text-center">
+            Hapus Note
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CANVAS AREA -->
+    <main class="flex-1 bg-slate-100 p-6 overflow-auto flex items-start justify-center">
+
+      <!-- The Board (Capture Area) -->
+      <div id="canvas" class="canvas-container w-[900px] h-[650px] p-6 relative select-none border-8 border-[#0097b2] flex flex-col justify-between">
+
+        <!-- Vertical Division Line -->
+        <div class="absolute left-1/2 top-0 bottom-0 w-1 bg-[#0097b2] -translate-x-1/2 pointer-events-none z-10"></div>
+
+        <!-- Horizontal Division Line -->
+        <div class="absolute top-1/2 left-0 right-0 h-1 bg-[#0097b2] -translate-y-1/2 pointer-events-none z-10"></div>
+
+        <!-- Center Avatar (Cyan circle with user silhouette) -->
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 bg-[#0097b2] rounded-full border-4 border-white flex items-center justify-center shadow-md z-30 pointer-events-none">
+          <!-- Person Silhouette SVG -->
+          <svg class="w-16 h-16 text-slate-900" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+        </div>
+
+        <!-- TOP HALF: Think & Do -->
+        <div class="grid grid-cols-2 h-1/2">
+          <!-- TOP LEFT: Pikiran (Think) -->
+          <div class="p-4 flex flex-col items-center relative h-full">
+            <h3 class="font-header font-bold text-slate-800 text-xl tracking-wide mb-6">Pikiran (Think)</h3>
+            <div id="container-think" class="w-full flex-1 flex flex-wrap justify-center items-center gap-6 content-center"></div>
+          </div>
+
+          <!-- TOP RIGHT: Melakukan (Do) -->
+          <div class="p-4 flex flex-col items-center relative h-full">
+            <h3 class="font-header font-bold text-slate-800 text-xl tracking-wide mb-6">Melakukan (Do)</h3>
+            <div id="container-do" class="w-full flex-1 flex flex-wrap justify-center items-center gap-6 content-center"></div>
+          </div>
+        </div>
+
+        <!-- BOTTOM HALF: Feel & Say -->
+        <div class="grid grid-cols-2 h-1/2">
+          <!-- BOTTOM LEFT: Perasaan (Feel) -->
+          <div class="p-4 flex flex-col items-center relative h-full">
+            <h3 class="font-header font-bold text-slate-800 text-xl tracking-wide mb-6">Perasaan (Feel)</h3>
+            <div id="container-feel" class="w-full flex-1 flex flex-wrap justify-center items-center gap-6 content-center"></div>
+          </div>
+
+          <!-- BOTTOM RIGHT: Kata-kata (Say) -->
+          <div class="p-4 flex flex-col items-center relative h-full">
+            <h3 class="font-header font-bold text-slate-800 text-xl tracking-wide mb-6">Kata-kata (Say)</h3>
+            <div id="container-say" class="w-full flex-1 flex flex-wrap justify-center items-center gap-6 content-center"></div>
+          </div>
+        </div>
+
+        <!-- Bottom tiny logo/stamp -->
+        <div class="absolute bottom-2.5 right-3 text-[9px] text-[#0097b2]/70 font-semibold z-20 pointer-events-none">
+          SD Khadijah Sukorejo
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    // PREPOPULATED DATA FOR SD KHADIJAH SUKOREJO
+    // Alternating rotations and colors for organic Miro-like feel
+    let notes = [
+      // Think
+      {
+        id: 'n1',
+        text: 'Ingin presensi cepat biar materi ajar tersampaikan penuh.',
+        category: 'think',
+        color: 'light',
+        rotate: -2
+      },
+      {
+        id: 'n2',
+        text: 'Cemas data rekap absen di kertas basah, sobek, atau terselip.',
+        category: 'think',
+        color: 'dark',
+        rotate: 3
+      },
+      // Do
+      {
+        id: 'n3',
+        text: 'Memanggil nama murid satu per satu di awal jam kelas.',
+        category: 'do',
+        color: 'dark',
+        rotate: 1
+      },
+      {
+        id: 'n4',
+        text: 'Menghitung sisa halaman jurnal absen di akhir semester.',
+        category: 'do',
+        color: 'light',
+        rotate: -3
+      },
+      // Feel
+      {
+        id: 'n5',
+        text: 'Lelah berteriak menertibkan murid yang rebutan absen.',
+        category: 'feel',
+        color: 'dark',
+        rotate: -2
+      },
+      {
+        id: 'n6',
+        text: 'Khawatir akurasi jam datang murid yang sering telat.',
+        category: 'feel',
+        color: 'light',
+        rotate: 2
+      },
+      // Say
+      {
+        id: 'n7',
+        text: '"Anak-anak, ayo antre tertib, jangan rebutan lembar absen!"',
+        category: 'say',
+        color: 'light',
+        rotate: 3
+      },
+      {
+        id: 'n8',
+        text: '"Siapa saja murid kelas 5 yang tidak masuk hari ini?"',
+        category: 'say',
+        color: 'dark',
+        rotate: -1
+      }
+    ];
+
+    let selectedId = null;
+
+    // DOM ELEMENTS
+    const editSection = document.getElementById('selection-fields');
+    const noSelection = document.getElementById('no-selection');
+    const editText = document.getElementById('edit-text');
+    const editCategory = document.getElementById('edit-category');
+    const btnDelete = document.getElementById('btn-delete');
+    const btnAddNote = document.getElementById('btn-add-note');
+    const btnDownload = document.getElementById('btn-download');
+
+    // RENDER NOTES
+    function renderNotes() {
+      // Clear containers
+      document.getElementById('container-think').innerHTML = '';
+      document.getElementById('container-do').innerHTML = '';
+      document.getElementById('container-feel').innerHTML = '';
+      document.getElementById('container-say').innerHTML = '';
+
+      notes.forEach(note => {
+        const noteEl = document.createElement('div');
+
+        // Styling based on color type (light vs dark teal)
+        let bgClass = '';
+        let textStyle = '';
+        let tapeColor = '';
+
+        if (note.color === 'dark') {
+          bgClass = 'bg-[#008299] text-white';
+          textStyle = 'color: #ffffff;';
+          tapeColor = 'rgba(165, 230, 243, 0.75)'; // Light blue tape for dark note
+        } else {
+          bgClass = 'bg-[#bbf3f9] text-[#005060]';
+          textStyle = 'color: #005060;';
+          tapeColor = 'rgba(0, 151, 178, 0.5)'; // Cyan tape for light note
+        }
+
+        // Apply classes and rotation inline
+        noteEl.className = `sticky-note font-note relative px-4 pt-5 pb-3 w-40 min-h-[110px] flex flex-col justify-center items-center text-center shadow-md cursor-pointer select-none ${selectedId === note.id ? 'selected-note' : ''} ${bgClass}`;
+        noteEl.style.transform = `rotate(${note.rotate || 0}deg)`;
+
+        // Inside Content
+        const textEl = document.createElement('span');
+        textEl.style = textStyle;
+        textEl.innerText = note.text;
+        noteEl.appendChild(textEl);
+
+        // Tapes (Left & Right corner tapes matching reference image)
+        const leftTape = document.createElement('div');
+        leftTape.className = 'tape-left';
+        leftTape.style.backgroundColor = tapeColor;
+
+        const rightTape = document.createElement('div');
+        rightTape.className = 'tape-right';
+        rightTape.style.backgroundColor = tapeColor;
+
+        noteEl.appendChild(leftTape);
+        noteEl.appendChild(rightTape);
+
+        // Click handler to select
+        noteEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectNote(note.id);
+        });
+
+        // Insert into proper quadrant
+        const targetContainer = document.getElementById(`container-${note.category}`);
+        if (targetContainer) {
+          targetContainer.appendChild(noteEl);
+        }
+      });
+    }
+
+    // SELECT NOTE
+    function selectNote(id) {
+      selectedId = id;
+      renderNotes();
+      updateEditorPanel();
+    }
+
+    // DESELECT
+    document.getElementById('canvas').addEventListener('click', () => {
+      selectedId = null;
+      renderNotes();
+      updateEditorPanel();
+    });
+
+    // UPDATE EDITOR PANEL
+    function updateEditorPanel() {
+      if (!selectedId) {
+        noSelection.style.display = 'block';
+        editSection.style.display = 'none';
+        return;
+      }
+
+      const note = notes.find(n => n.id === selectedId);
+      if (!note) return;
+
+      noSelection.style.display = 'none';
+      editSection.style.display = 'block';
+
+      editText.value = note.text;
+      editCategory.value = note.category;
+
+      // Color pick highlights
+      const colorLight = document.getElementById('color-light');
+      const colorDark = document.getElementById('color-dark');
+
+      if (note.color === 'dark') {
+        colorDark.style.outline = '3px solid #6366f1';
+        colorLight.style.outline = 'none';
+      } else {
+        colorLight.style.outline = '3px solid #6366f1';
+        colorDark.style.outline = 'none';
+      }
+    }
+
+    // TEXT EDIT EVENT
+    editText.addEventListener('input', (e) => {
+      if (!selectedId) return;
+      const note = notes.find(n => n.id === selectedId);
+      if (note) {
+        note.text = e.target.value;
+        renderNotes();
+      }
+    });
+
+    // CATEGORY EDIT EVENT
+    editCategory.addEventListener('change', (e) => {
+      if (!selectedId) return;
+      const note = notes.find(n => n.id === selectedId);
+      if (note) {
+        note.category = e.target.value;
+        renderNotes();
+      }
+    });
+
+    // COLOR EDIT EVENTS
+    document.getElementById('color-light').addEventListener('click', () => {
+      if (!selectedId) return;
+      const note = notes.find(n => n.id === selectedId);
+      if (note) {
+        note.color = 'light';
+        renderNotes();
+        updateEditorPanel();
+      }
+    });
+
+    document.getElementById('color-dark').addEventListener('click', () => {
+      if (!selectedId) return;
+      const note = notes.find(n => n.id === selectedId);
+      if (note) {
+        note.color = 'dark';
+        renderNotes();
+        updateEditorPanel();
+      }
+    });
+
+    // ADD NOTE
+    btnAddNote.addEventListener('click', () => {
+      const newId = 'n-' + Date.now();
+      // Random rotation between -3 and 3 degrees for realistic feel
+      const randomRot = Math.floor(Math.random() * 7) - 3;
+      const newNote = {
+        id: newId,
+        text: 'Ketik ide baru di sini...',
+        category: 'think',
+        color: 'light',
+        rotate: randomRot === 0 ? 2 : randomRot
+      };
+      notes.push(newNote);
+      renderNotes();
+      selectNote(newId);
+    });
+
+    // DELETE NOTE
+    btnDelete.addEventListener('click', () => {
+      if (!selectedId) return;
+      notes = notes.filter(n => n.id !== selectedId);
+      selectedId = null;
+      renderNotes();
+      updateEditorPanel();
+    });
+
+    // DOWNLOAD IMAGE (PNG)
+    btnDownload.addEventListener('click', function() {
+      const btn = this;
+      const originalText = btn.innerHTML;
+      btn.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        Generating PNG...
+      `;
+      btn.disabled = true;
+
+      // Deselect selected note first to clear outlines from output
+      const tempId = selectedId;
+      selectedId = null;
+      renderNotes();
+      updateEditorPanel();
+
+      const element = document.getElementById('canvas');
+
+      html2canvas(element, {
+        useCORS: true,
+        scale: 2,
+        backgroundColor: '#ffffff'
+      }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'empathy-map-sikha-sd-khadijah.png';
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        if (tempId) {
+          selectNote(tempId);
+        }
+      }).catch(err => {
+        console.error(err);
+        alert('Gagal mengekspor gambar.');
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        if (tempId) {
+          selectNote(tempId);
+        }
+      });
+    });
+
+    // INIT
+    renderNotes();
+  </script>
+</body>
+</html>

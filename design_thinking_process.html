@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sikha - Proses Design Thinking</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- html2canvas CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    * {
+      font-family: 'Inter', sans-serif;
+    }
+    body { background: #f1f5f9; }
+    .arrow-path {
+      fill: none;
+      stroke: #94a3b8;
+      stroke-width: 2;
+      stroke-dasharray: 6,4;
+    }
+    .dot-bg {
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-sm">S</div>
+      <h1 class="text-lg font-bold text-slate-900">Proses Design Thinking — Sikha</h1>
+    </div>
+    <button id="btn-download" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm transition flex items-center gap-1.5">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+      </svg>
+      Unduh (PNG)
+    </button>
+  </header>
+
+  <!-- MAIN CANVAS -->
+  <main class="flex-1 flex items-start justify-center p-6 md:p-10 overflow-auto">
+
+    <div id="capture-area" class="w-full max-w-[1100px] dot-bg bg-white rounded-3xl shadow-xl border border-slate-200 p-10 md:p-14 space-y-12">
+
+      <!-- JUDUL BESAR -->
+      <div class="text-center space-y-2">
+        <span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-bold px-4 py-1.5 rounded-full">SD Khadijah Sukorejo — Jawa Timur</span>
+        <h2 class="text-3xl md:text-4xl font-black text-slate-900 tracking-tight mt-3">Dari <span class="text-indigo-600">Empati</span> Menuju <span class="text-indigo-600">Solusi</span></h2>
+        <p class="text-sm text-slate-500 max-w-2xl mx-auto">
+          Berikut adalah hasil penelaahan masalah yang ditemukan berdasarkan wawancara dan observasi terhadap pengguna aplikasi presensi sekolah, yang kemudian diformulasikan menjadi <strong>Pain Point</strong> dan <strong>How Might We</strong>.
+        </p>
+      </div>
+
+      <!-- FLOW CHART: BARIS 1 — User Persona → Empathy Map -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-stretch">
+        <!-- Card 1: User Persona -->
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
+          <div class="bg-indigo-50 px-5 py-3 border-b border-indigo-100 flex items-center gap-2">
+            <div class="w-6 h-6 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">1</div>
+            <h3 class="text-sm font-bold text-indigo-800">User Persona</h3>
+          </div>
+          <div class="p-5">
+            <div class="flex gap-4 items-start">
+              <img
+                src="https://images.unsplash.com/photo-1590650516494-0c8e4a4dd67e?w=120&fit=crop&q=80"
+                alt="Ibu Sri Wahyuni"
+                class="w-16 h-16 rounded-xl object-cover shadow-md border-2 border-white shrink-0"
+              />
+              <div class="text-xs text-slate-700 space-y-1">
+                <p><strong class="text-slate-900">Nama:</strong> Ibu Sri Wahyuni, S.Pd.</p>
+                <p><strong class="text-slate-900">Peran:</strong> Guru Kelas V & Wali Kelas</p>
+                <p><strong class="text-slate-900">Usia:</strong> 36 Tahun</p>
+                <p><strong class="text-slate-900">Lokasi:</strong> Sukorejo, Jawa Timur</p>
+              </div>
+            </div>
+            <blockquote class="mt-4 text-xs italic text-indigo-600 font-semibold bg-indigo-50 p-3 rounded-lg border-l-4 border-indigo-400">
+              "Saya ingin waktu mengajar saya maksimal, tanpa habis terbuang hanya untuk memanggil absen siswa satu per satu di kelas."
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Card 2: Empathy Map -->
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
+          <div class="bg-indigo-50 px-5 py-3 border-b border-indigo-100 flex items-center gap-2">
+            <div class="w-6 h-6 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">2</div>
+            <h3 class="text-sm font-bold text-indigo-800">Empathy Map</h3>
+          </div>
+          <div class="p-5">
+            <div class="grid grid-cols-2 gap-3 text-xs text-slate-700">
+              <div class="bg-yellow-50 rounded-lg p-3 border border-yellow-100">
+                <span class="font-bold text-yellow-700 block mb-1">👀 Lihat</span>
+                Murid rebutan mengisi kertas absen, antre panjang di meja guru.
+              </div>
+              <div class="bg-green-50 rounded-lg p-3 border border-green-100">
+                <span class="font-bold text-green-700 block mb-1">👂 Dengar</span>
+                Keluhan rekan guru tentang rekap absen yang memakan waktu.
+              </div>
+              <div class="bg-blue-50 rounded-lg p-3 border border-blue-100">
+                <span class="font-bold text-blue-700 block mb-1">💭 Pikir & Rasakan</span>
+                "Pasti ada cara yang lebih praktis untuk absen di zaman sekarang."
+              </div>
+              <div class="bg-pink-50 rounded-lg p-3 border border-pink-100">
+                <span class="font-bold text-pink-700 block mb-1">🗣️ Ucap & Lakukan</span>
+                Masih menggunakan metode presensi manual setiap hari.
+              </div>
+            </div>
+            <div class="mt-3 grid grid-cols-2 gap-3 text-xs text-slate-700">
+              <div class="bg-amber-50 rounded-lg p-3 border border-amber-100">
+                <span class="font-bold text-amber-700 block mb-1">😣 Pain</span>
+                Waktu terbuang 10-15 menit per kelas. Rekap rawan hilang.
+              </div>
+              <div class="bg-emerald-50 rounded-lg p-3 border border-emerald-100">
+                <span class="font-bold text-emerald-700 block mb-1">😊 Gain</span>
+                Ingin presensi cepat, rekap otomatis, dan paperless.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANAH TURUN -->
+      <div class="flex justify-center">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </div>
+
+      <!-- BARIS 2 — Pain Point (6 Kartu) -->
+      <div>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-full bg-red-100 text-red-600 font-bold text-sm flex items-center justify-center">3</div>
+          <h3 class="text-xl font-black text-slate-900">Pain Point</h3>
+          <span class="text-xs text-slate-400 font-medium">— Masalah utama yang ditemukan dari pengguna</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-[#fef08a] border-2 border-yellow-300 rounded-xl p-4 shadow-sm">
+            <span class="inline-block bg-yellow-800/20 text-yellow-900 text-[10px] font-bold px-2 py-0.5 rounded mb-2">dindaputri</span>
+            <p class="text-xs font-medium text-yellow-900 leading-relaxed">Guru membuang waktu 10-15 menit di awal kelas hanya untuk memanggil absen siswa satu per satu.</p>
+          </div>
+          <div class="bg-[#ffc8b4] border-2 border-red-300 rounded-xl p-4 shadow-sm">
+            <span class="inline-block bg-red-800/20 text-red-900 text-[10px] font-bold px-2 py-0.5 rounded mb-2">dindaputri</span>
+            <p class="text-xs font-medium text-red-900 leading-relaxed">Rekap absen bulanan menumpuk di kertas fisik, sangat rawan hilang, rusak, atau salah hitung di akhir semester.</p>
+          </div>
+          <div class="bg-[#7dd3fc] border-2 border-cyan-300 rounded-xl p-4 shadow-sm">
+            <span class="inline-block bg-cyan-800/20 text-cyan-900 text-[10px] font-bold px-2 py-0.5 rounded mb-2">Ananda Wijaya</span>
+            <p class="text-xs font-medium text-cyan-900 leading-relaxed">Kendala waktu bagi guru piket untuk berkeliling mengumpulkan data siswa yang tidak hadir ke kelas-kelas.</p>
+          </div>
+          <div class="bg-[#86efac] border-2 border-green-300 rounded-xl p-4 shadow-sm">
+            <span class="inline-block bg-green-800/20 text-green-900 text-[10px] font-bold px-2 py-0.5 rounded mb-2">dindaputri</span>
+            <p class="text-xs font-medium text-green-900 leading-relaxed">Siswa yang sering terlambat masuk kelas tetapi berbohong mengenai jam kedatangan aslinya.</p>
+          </div>
+          <div class="bg-[#60a5fa] border-2 border-blue-300 rounded-xl p-4 shadow-sm">
+            <span class="inline-block bg-blue-800/20 text-blue-900 text-[10px] font-bold px-2 py-0.5 rounded mb-2">Ananda Wijaya</span>
+            <p class="text-xs font-medium text-blue-900 leading-relaxed">Pembayaran manual denda keterlambatan (jika ada kebijakan sekolah) membutuhkan rekap kas yang berantakan.</p>
+          </div>
+          <div class="bg-[#cbd5e1] border-2 border-slate-300 rounded-xl p-4 shadow-sm">
+            <span class="inline-block bg-slate-800/20 text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded mb-2">Ananda Wijaya</span>
+            <p class="text-xs font-medium text-slate-800 leading-relaxed">Antrean yang panjang dan tidak tertib saat siswa berdesakan mengisi lembar daftar hadir manual di meja guru.</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400 mt-3 italic">Berdasarkan penggalian masalah dari User Persona (Ibu Sri Wahyuni) dan Empathy Map di atas, ditemukan 6 pain point utama dalam proses presensi manual di sekolah.</p>
+      </div>
+
+      <!-- PANAH TURUN -->
+      <div class="flex justify-center">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </div>
+
+      <!-- BARIS 3 — How Might We (6 Kartu) -->
+      <div>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-full bg-purple-100 text-purple-600 font-bold text-sm flex items-center justify-center">4</div>
+          <h3 class="text-xl font-black text-slate-900">How Might We</h3>
+          <span class="text-xs text-slate-400 font-medium">— Rumusan solusi dari setiap Pain Point yang ditemukan</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-[#fef08a] border-2 border-yellow-300 rounded-xl p-4 shadow-sm relative">
+            <span class="inline-block bg-yellow-800/20 text-yellow-900 text-[10px] font-bold px-2 py-0.5 rounded mb-2">dindaputri</span>
+            <p class="text-xs font-medium text-yellow-900 leading-relaxed">HMW mempercepat proses presensi siswa hingga kurang dari 3 menit menggunakan pemindaian QR Code mandiri?</p>
+            <div class="absolute -top-2 -right-2 w-6 h-6 bg-red-400 rounded-full border-2 border-white flex items-center justify-center shadow-sm">
+              <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <div class="mt-3 text-[10px] text-yellow-800/70 bg-yellow-200/50 px-2.5 py-1.5 rounded-lg leading-snug">
+              <strong class="font-bold">→ Jawab Pain Point:</strong> Presensi manual 10-15 menit → cukup 3 menit via QR.
+            </div>
+          </div>
+          <div class="bg-[#ffc8b4] border-2 border-red-300 rounded-xl p-4 shadow-sm relative">
+            <span class="inline-block bg-red-800/20 text-red-900 text-[10px] font-bold px-2 py-0.5 rounded mb-2">dindaputri</span>
+            <p class="text-xs font-medium text-red-900 leading-relaxed">HMW membuat rekap laporan presensi otomatis yang langsung terhitung secara real-time dan siap diunduh kapan saja?</p>
+            <div class="absolute -top-2 -right-2 w-6 h-6 bg-red-400 rounded-full border-2 border-white flex items-center justify-center shadow-sm">
+              <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <div class="mt-3 text-[10px] text-red-800/70 bg-red-200/50 px-2.5 py-1.5 rounded-lg leading-snug">
+              <strong class="font-bold">→ Jawab Pain Point:</strong> Rekap kertas rawan hilang → sistem real-time digital otomatis.
+            </div>
+          </div>
+          <div class="bg-[#7dd3fc] border-2 border-cyan-300 rounded-xl p-4 shadow-sm relative">
+            <span class="inline-block bg-cyan-800/20 text-cyan-900 text-[10px] font-bold px-2 py-0.5 rounded mb-2">dindaputri</span>
+            <p class="text-xs font-medium text-cyan-900 leading-relaxed">HMW mempermudah monitoring kehadiran siswa dari mana saja tanpa guru perlu berkeliling atau memanggil satu per satu?</p>
+            <div class="mt-3 text-[10px] text-cyan-800/70 bg-cyan-200/50 px-2.5 py-1.5 rounded-lg leading-snug">
+              <strong class="font-bold">→ Jawab Pain Point:</strong> Guru piket keliling cek absen → monitor real-time dari dashboard.
+            </div>
+          </div>
+          <div class="bg-[#86efac] border-2 border-green-300 rounded-xl p-4 shadow-sm relative">
+            <span class="inline-block bg-green-800/20 text-green-900 text-[10px] font-bold px-2 py-0.5 rounded mb-2">dindaputri</span>
+            <p class="text-xs font-medium text-green-900 leading-relaxed">HMW mencatat jam kedatangan secara otomatis dan akurat untuk meminimalisir manipulasi waktu keterlambatan?</p>
+            <div class="absolute -top-2 -right-2 w-6 h-6 bg-red-400 rounded-full border-2 border-white flex items-center justify-center shadow-sm">
+              <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <div class="mt-3 text-[10px] text-green-800/70 bg-green-200/50 px-2.5 py-1.5 rounded-lg leading-snug">
+              <strong class="font-bold">→ Jawab Pain Point:</strong> Siswa bohong jam datang → waktu terekam otomatis saat scan QR.
+            </div>
+          </div>
+          <div class="bg-[#60a5fa] border-2 border-blue-300 rounded-xl p-4 shadow-sm relative">
+            <span class="inline-block bg-blue-800/20 text-blue-900 text-[10px] font-bold px-2 py-0.5 rounded mb-2">dindaputri</span>
+            <p class="text-xs font-medium text-blue-900 leading-relaxed">HMW mengintegrasikan sistem dengan denda/sanksi poin pelanggaran otomatis jika siswa terlambat presensi?</p>
+            <div class="absolute -top-2 -right-2 w-6 h-6 bg-red-400 rounded-full border-2 border-white flex items-center justify-center shadow-sm">
+              <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <div class="mt-3 text-[10px] text-blue-800/70 bg-blue-200/50 px-2.5 py-1.5 rounded-lg leading-snug">
+              <strong class="font-bold">→ Jawab Pain Point:</strong> Rekap denda manual berantakan → sistem poin terintegrasi otomatis.
+            </div>
+          </div>
+          <div class="bg-[#cbd5e1] border-2 border-slate-300 rounded-xl p-4 shadow-sm relative">
+            <span class="inline-block bg-slate-800/20 text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded mb-2">dindaputri</span>
+            <p class="text-xs font-medium text-slate-800 leading-relaxed">HMW menghilangkan antrean penumpukan presensi di kelas dengan menyebar stiker QR di gerbang atau meja masing-masing?</p>
+            <div class="mt-3 text-[10px] text-slate-700/70 bg-slate-200/50 px-2.5 py-1.5 rounded-lg leading-snug">
+              <strong class="font-bold">→ Jawab Pain Point:</strong> Antrean rebutan absen manual → scan QR mandiri di tempat duduk/gerbang.
+            </div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400 mt-3 italic">Setiap pertanyaan HMW dirancang untuk menjawab Pain Point spesifik yang telah diidentifikasi sebelumnya, sehingga solusi yang dikembangkan tetap terarah dan berbasis kebutuhan pengguna nyata.</p>
+      </div>
+
+      <!-- KESIMPULAN -->
+      <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl border border-indigo-100 p-6 space-y-3">
+        <h4 class="text-sm font-bold text-indigo-800 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          Kesimpulan
+        </h4>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Melalui proses <strong>Design Thinking</strong> yang diawali dari pembuatan <strong>User Persona</strong> (Ibu Sri Wahyuni sebagai guru kelas) dan <strong>Empathy Map</strong>, kami berhasil mengidentifikasi <strong>6 Pain Point</strong> utama dalam sistem presensi manual di <strong>SD Khadijah Sukorejo</strong>.
+          Pain point ini kemudian diformulasikan menjadi <strong>6 pertanyaan How Might We (HMW)</strong> yang menjadi landasan untuk tahap <em>ideation</em> dan <em>prototyping</em> solusi, yaitu aplikasi <strong>Sikha</strong> — sistem presensi berbasis QR Code untuk menciptakan proses presensi yang cepat, akurat, dan paperless.
+        </p>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="text-center text-[10px] text-slate-400 pt-2 border-t border-slate-100">
+        SIKHA Attendance App — SD Khadijah Sukorejo &copy; 2026
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    document.getElementById('btn-download').addEventListener('click', function () {
+      const btn = this;
+      const originalText = btn.innerHTML;
+      btn.innerHTML = `
+        <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        Generating PNG...
+      `;
+      btn.disabled = true;
+
+      const element = document.getElementById('capture-area');
+
+      html2canvas(element, {
+        useCORS: true,
+        scale: 2,
+        backgroundColor: '#ffffff'
+      }).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'sikha-design-thinking-process.png';
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }).catch(err => {
+        console.error(err);
+        alert('Gagal mengekspor gambar. Coba reload halaman.');
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      });
+    });
+  </script>
+</body>
+</html>
